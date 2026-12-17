@@ -1,0 +1,199 @@
+.page {
+  width: min(1200px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 32px 0 60px;
+  color: #17251d;
+}
+
+.header, .sectionHeading, .itemTop, .itemFooter, .headerActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.header {
+  align-items: flex-end;
+  margin-bottom: 28px;
+}
+
+.header h1 {
+  font-size: clamp(28px, 4vw, 38px);
+  margin: 0 0 8px;
+}
+
+.header p, .sectionHeading p {
+  color: #718078;
+  margin: 0;
+}
+
+.backLink {
+  display: inline-block;
+  color: #28764a;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.headerActions {
+  align-items: stretch;
+}
+
+.householdSelect, .listSelector select {
+  min-width: 190px;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #dce5df;
+  border-radius: 8px;
+  background: #fff;
+  color: #24342a;
+  font: inherit;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.statCard, .panel, .emptyState {
+  background: #fff;
+  border: 1px solid #e5ece7;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(25, 55, 38, 0.04);
+}
+
+.statCard { padding: 20px; }
+.statCard span, .quantityGrid span {
+  display: block;
+  color: #748078;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+.statCard strong { font-size: 28px; }
+
+.panel {
+  padding: 24px;
+  margin-bottom: 22px;
+}
+
+.sectionHeading { margin-bottom: 20px; }
+.sectionHeading h2 { font-size: 21px; margin: 0 0 5px; }
+
+.listSelector {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 440px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #43534a;
+}
+
+.listSelector select { width: 100%; }
+
+.primaryButton, .secondaryButton {
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 16px;
+  font-weight: 650;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.primaryButton { color: white; background: #21834d; }
+.primaryButton:hover { background: #176b3d; }
+.secondaryButton { color: #216d43; background: #eaf5ed; }
+.primaryButton:disabled, .secondaryButton:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.helperText { color: #7b877f; font-size: 13px; margin-top: 12px; }
+.helperText a { color: #267448; font-weight: 650; }
+
+.count {
+  color: #267448;
+  background: #eaf5ed;
+  border-radius: 30px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.itemList { display: grid; gap: 14px; }
+
+.itemCard {
+  border: 1px solid #e4ebe6;
+  border-radius: 13px;
+  padding: 19px;
+}
+
+.itemTop { align-items: flex-start; }
+.itemTop h3 { margin: 0 0 5px; font-size: 18px; }
+.itemTop p { color: #77837b; font-size: 13px; margin: 0; }
+
+.lowStock {
+  white-space: nowrap;
+  border-radius: 30px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #956000;
+  background: #fff4d8;
+}
+
+.quantityGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 18px 0;
+  margin-top: 12px;
+  border-bottom: 1px solid #edf1ee;
+}
+
+.quantityGrid strong { font-size: 19px; }
+.suggested strong { color: #21834d; }
+
+.itemFooter {
+  margin-top: 15px;
+  color: #7a867e;
+  font-size: 12px;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 35px 20px;
+  color: #748078;
+}
+.emptyState h3 { color: #24342a; margin-bottom: 6px; }
+.emptyState p { margin: 0; }
+.emptyIcon { font-size: 32px; color: #21834d; margin-bottom: 8px; }
+
+.error, .success {
+  padding: 13px 16px;
+  border-radius: 9px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+.error { color: #a12620; background: #fff0ee; border: 1px solid #ffd5d1; }
+.success { color: #176b3d; background: #eaf7ee; border: 1px solid #ccebd5; }
+
+@media (max-width: 850px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quantityGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .page { width: min(100% - 24px, 1200px); padding-top: 20px; }
+  .header, .sectionHeading, .itemFooter, .headerActions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .panel { padding: 16px; }
+  .stats, .quantityGrid { grid-template-columns: 1fr 1fr; }
+  .itemTop { align-items: flex-start; }
+  .householdSelect { width: 100%; }
+  .primaryButton { width: 100%; }
+}

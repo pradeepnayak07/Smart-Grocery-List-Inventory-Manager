@@ -1,0 +1,37 @@
+
+node_modules/
+.next/
+dist/
+build/
+coverage/
+
+.env
+.env.*
+!.env.example
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+uploads/
+*.log
+
+.DS_Store
+Thumbs.db
+
+.idea/
+.vscode/
+
+# Local AI coding tools and agent files
+.cursor/
+.claude/
+.devin/
+# Build metadata
+*.tsbuildinfo
+# Python virtual environments and test cache
+apps/ocr/venv/
+apps/ocr/.venv/
+apps/ocr/.pytest_cache/
+
+.agents/

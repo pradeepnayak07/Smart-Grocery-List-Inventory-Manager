@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "Smart Grocery Manager",
+  "short_name": "Smart Grocery",
+  "description": "Manage household groceries, inventory and shopping lists.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7faf7",
+  "theme_color": "#21834d",
+  "categories": ["lifestyle", "shopping"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
