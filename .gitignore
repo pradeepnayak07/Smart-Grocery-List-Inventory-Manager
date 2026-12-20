@@ -35,3 +35,6 @@ apps/ocr/.venv/
 apps/ocr/.pytest_cache/
 
 .agents/
+
+# Local project backups
+backups/

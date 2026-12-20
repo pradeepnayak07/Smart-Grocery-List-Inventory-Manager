@@ -41,6 +41,7 @@ export type ReceiptMinAggregateOutputType = {
   merchant: string | null
   purchasedAt: Date | null
   totalAmount: runtime.Decimal | null
+  currencyCode: string | null
   rawText: string | null
   status: $Enums.ReceiptStatus | null
   createdAt: Date | null
@@ -54,6 +55,7 @@ export type ReceiptMaxAggregateOutputType = {
   merchant: string | null
   purchasedAt: Date | null
   totalAmount: runtime.Decimal | null
+  currencyCode: string | null
   rawText: string | null
   status: $Enums.ReceiptStatus | null
   createdAt: Date | null
@@ -67,6 +69,7 @@ export type ReceiptCountAggregateOutputType = {
   merchant: number
   purchasedAt: number
   totalAmount: number
+  currencyCode: number
   rawText: number
   status: number
   createdAt: number
@@ -90,6 +93,7 @@ export type ReceiptMinAggregateInputType = {
   merchant?: true
   purchasedAt?: true
   totalAmount?: true
+  currencyCode?: true
   rawText?: true
   status?: true
   createdAt?: true
@@ -103,6 +107,7 @@ export type ReceiptMaxAggregateInputType = {
   merchant?: true
   purchasedAt?: true
   totalAmount?: true
+  currencyCode?: true
   rawText?: true
   status?: true
   createdAt?: true
@@ -116,6 +121,7 @@ export type ReceiptCountAggregateInputType = {
   merchant?: true
   purchasedAt?: true
   totalAmount?: true
+  currencyCode?: true
   rawText?: true
   status?: true
   createdAt?: true
@@ -216,6 +222,7 @@ export type ReceiptGroupByOutputType = {
   merchant: string | null
   purchasedAt: Date | null
   totalAmount: runtime.Decimal | null
+  currencyCode: string | null
   rawText: string
   status: $Enums.ReceiptStatus
   createdAt: Date
@@ -252,6 +259,7 @@ export type ReceiptWhereInput = {
   merchant?: Prisma.StringNullableFilter<"Receipt"> | string | null
   purchasedAt?: Prisma.DateTimeNullableFilter<"Receipt"> | Date | string | null
   totalAmount?: Prisma.DecimalNullableFilter<"Receipt"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: Prisma.StringNullableFilter<"Receipt"> | string | null
   rawText?: Prisma.StringFilter<"Receipt"> | string
   status?: Prisma.EnumReceiptStatusFilter<"Receipt"> | $Enums.ReceiptStatus
   createdAt?: Prisma.DateTimeFilter<"Receipt"> | Date | string
@@ -268,6 +276,7 @@ export type ReceiptOrderByWithRelationInput = {
   merchant?: Prisma.SortOrderInput | Prisma.SortOrder
   purchasedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   totalAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  currencyCode?: Prisma.SortOrderInput | Prisma.SortOrder
   rawText?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -287,6 +296,7 @@ export type ReceiptWhereUniqueInput = Prisma.AtLeast<{
   merchant?: Prisma.StringNullableFilter<"Receipt"> | string | null
   purchasedAt?: Prisma.DateTimeNullableFilter<"Receipt"> | Date | string | null
   totalAmount?: Prisma.DecimalNullableFilter<"Receipt"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: Prisma.StringNullableFilter<"Receipt"> | string | null
   rawText?: Prisma.StringFilter<"Receipt"> | string
   status?: Prisma.EnumReceiptStatusFilter<"Receipt"> | $Enums.ReceiptStatus
   createdAt?: Prisma.DateTimeFilter<"Receipt"> | Date | string
@@ -303,6 +313,7 @@ export type ReceiptOrderByWithAggregationInput = {
   merchant?: Prisma.SortOrderInput | Prisma.SortOrder
   purchasedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   totalAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  currencyCode?: Prisma.SortOrderInput | Prisma.SortOrder
   rawText?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -324,6 +335,7 @@ export type ReceiptScalarWhereWithAggregatesInput = {
   merchant?: Prisma.StringNullableWithAggregatesFilter<"Receipt"> | string | null
   purchasedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Receipt"> | Date | string | null
   totalAmount?: Prisma.DecimalNullableWithAggregatesFilter<"Receipt"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: Prisma.StringNullableWithAggregatesFilter<"Receipt"> | string | null
   rawText?: Prisma.StringWithAggregatesFilter<"Receipt"> | string
   status?: Prisma.EnumReceiptStatusWithAggregatesFilter<"Receipt"> | $Enums.ReceiptStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Receipt"> | Date | string
@@ -335,6 +347,7 @@ export type ReceiptCreateInput = {
   merchant?: string | null
   purchasedAt?: Date | string | null
   totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: string | null
   rawText: string
   status?: $Enums.ReceiptStatus
   createdAt?: Date | string
@@ -351,6 +364,7 @@ export type ReceiptUncheckedCreateInput = {
   merchant?: string | null
   purchasedAt?: Date | string | null
   totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: string | null
   rawText: string
   status?: $Enums.ReceiptStatus
   createdAt?: Date | string
@@ -363,6 +377,7 @@ export type ReceiptUpdateInput = {
   merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawText?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumReceiptStatusFieldUpdateOperationsInput | $Enums.ReceiptStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -379,6 +394,7 @@ export type ReceiptUncheckedUpdateInput = {
   merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawText?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumReceiptStatusFieldUpdateOperationsInput | $Enums.ReceiptStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -393,6 +409,7 @@ export type ReceiptCreateManyInput = {
   merchant?: string | null
   purchasedAt?: Date | string | null
   totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: string | null
   rawText: string
   status?: $Enums.ReceiptStatus
   createdAt?: Date | string
@@ -404,6 +421,7 @@ export type ReceiptUpdateManyMutationInput = {
   merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawText?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumReceiptStatusFieldUpdateOperationsInput | $Enums.ReceiptStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -417,6 +435,7 @@ export type ReceiptUncheckedUpdateManyInput = {
   merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawText?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumReceiptStatusFieldUpdateOperationsInput | $Enums.ReceiptStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -440,6 +459,7 @@ export type ReceiptCountOrderByAggregateInput = {
   merchant?: Prisma.SortOrder
   purchasedAt?: Prisma.SortOrder
   totalAmount?: Prisma.SortOrder
+  currencyCode?: Prisma.SortOrder
   rawText?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -457,6 +477,7 @@ export type ReceiptMaxOrderByAggregateInput = {
   merchant?: Prisma.SortOrder
   purchasedAt?: Prisma.SortOrder
   totalAmount?: Prisma.SortOrder
+  currencyCode?: Prisma.SortOrder
   rawText?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -470,6 +491,7 @@ export type ReceiptMinOrderByAggregateInput = {
   merchant?: Prisma.SortOrder
   purchasedAt?: Prisma.SortOrder
   totalAmount?: Prisma.SortOrder
+  currencyCode?: Prisma.SortOrder
   rawText?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -592,6 +614,7 @@ export type ReceiptCreateWithoutCreatedByInput = {
   merchant?: string | null
   purchasedAt?: Date | string | null
   totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: string | null
   rawText: string
   status?: $Enums.ReceiptStatus
   createdAt?: Date | string
@@ -606,6 +629,7 @@ export type ReceiptUncheckedCreateWithoutCreatedByInput = {
   merchant?: string | null
   purchasedAt?: Date | string | null
   totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: string | null
   rawText: string
   status?: $Enums.ReceiptStatus
   createdAt?: Date | string
@@ -649,6 +673,7 @@ export type ReceiptScalarWhereInput = {
   merchant?: Prisma.StringNullableFilter<"Receipt"> | string | null
   purchasedAt?: Prisma.DateTimeNullableFilter<"Receipt"> | Date | string | null
   totalAmount?: Prisma.DecimalNullableFilter<"Receipt"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: Prisma.StringNullableFilter<"Receipt"> | string | null
   rawText?: Prisma.StringFilter<"Receipt"> | string
   status?: Prisma.EnumReceiptStatusFilter<"Receipt"> | $Enums.ReceiptStatus
   createdAt?: Prisma.DateTimeFilter<"Receipt"> | Date | string
@@ -660,6 +685,7 @@ export type ReceiptCreateWithoutHouseholdInput = {
   merchant?: string | null
   purchasedAt?: Date | string | null
   totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: string | null
   rawText: string
   status?: $Enums.ReceiptStatus
   createdAt?: Date | string
@@ -674,6 +700,7 @@ export type ReceiptUncheckedCreateWithoutHouseholdInput = {
   merchant?: string | null
   purchasedAt?: Date | string | null
   totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: string | null
   rawText: string
   status?: $Enums.ReceiptStatus
   createdAt?: Date | string
@@ -712,6 +739,7 @@ export type ReceiptCreateWithoutItemsInput = {
   merchant?: string | null
   purchasedAt?: Date | string | null
   totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: string | null
   rawText: string
   status?: $Enums.ReceiptStatus
   createdAt?: Date | string
@@ -727,6 +755,7 @@ export type ReceiptUncheckedCreateWithoutItemsInput = {
   merchant?: string | null
   purchasedAt?: Date | string | null
   totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: string | null
   rawText: string
   status?: $Enums.ReceiptStatus
   createdAt?: Date | string
@@ -754,6 +783,7 @@ export type ReceiptUpdateWithoutItemsInput = {
   merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawText?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumReceiptStatusFieldUpdateOperationsInput | $Enums.ReceiptStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -769,6 +799,7 @@ export type ReceiptUncheckedUpdateWithoutItemsInput = {
   merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawText?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumReceiptStatusFieldUpdateOperationsInput | $Enums.ReceiptStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -781,6 +812,7 @@ export type ReceiptCreateManyCreatedByInput = {
   merchant?: string | null
   purchasedAt?: Date | string | null
   totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: string | null
   rawText: string
   status?: $Enums.ReceiptStatus
   createdAt?: Date | string
@@ -792,6 +824,7 @@ export type ReceiptUpdateWithoutCreatedByInput = {
   merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawText?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumReceiptStatusFieldUpdateOperationsInput | $Enums.ReceiptStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -806,6 +839,7 @@ export type ReceiptUncheckedUpdateWithoutCreatedByInput = {
   merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawText?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumReceiptStatusFieldUpdateOperationsInput | $Enums.ReceiptStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -819,6 +853,7 @@ export type ReceiptUncheckedUpdateManyWithoutCreatedByInput = {
   merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawText?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumReceiptStatusFieldUpdateOperationsInput | $Enums.ReceiptStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -831,6 +866,7 @@ export type ReceiptCreateManyHouseholdInput = {
   merchant?: string | null
   purchasedAt?: Date | string | null
   totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: string | null
   rawText: string
   status?: $Enums.ReceiptStatus
   createdAt?: Date | string
@@ -842,6 +878,7 @@ export type ReceiptUpdateWithoutHouseholdInput = {
   merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawText?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumReceiptStatusFieldUpdateOperationsInput | $Enums.ReceiptStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -856,6 +893,7 @@ export type ReceiptUncheckedUpdateWithoutHouseholdInput = {
   merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawText?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumReceiptStatusFieldUpdateOperationsInput | $Enums.ReceiptStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -869,6 +907,7 @@ export type ReceiptUncheckedUpdateManyWithoutHouseholdInput = {
   merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rawText?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumReceiptStatusFieldUpdateOperationsInput | $Enums.ReceiptStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -913,6 +952,7 @@ export type ReceiptSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   merchant?: boolean
   purchasedAt?: boolean
   totalAmount?: boolean
+  currencyCode?: boolean
   rawText?: boolean
   status?: boolean
   createdAt?: boolean
@@ -930,6 +970,7 @@ export type ReceiptSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   merchant?: boolean
   purchasedAt?: boolean
   totalAmount?: boolean
+  currencyCode?: boolean
   rawText?: boolean
   status?: boolean
   createdAt?: boolean
@@ -945,6 +986,7 @@ export type ReceiptSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   merchant?: boolean
   purchasedAt?: boolean
   totalAmount?: boolean
+  currencyCode?: boolean
   rawText?: boolean
   status?: boolean
   createdAt?: boolean
@@ -960,13 +1002,14 @@ export type ReceiptSelectScalar = {
   merchant?: boolean
   purchasedAt?: boolean
   totalAmount?: boolean
+  currencyCode?: boolean
   rawText?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ReceiptOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "householdId" | "createdById" | "merchant" | "purchasedAt" | "totalAmount" | "rawText" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["receipt"]>
+export type ReceiptOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "householdId" | "createdById" | "merchant" | "purchasedAt" | "totalAmount" | "currencyCode" | "rawText" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["receipt"]>
 export type ReceiptInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   household?: boolean | Prisma.HouseholdDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -996,6 +1039,7 @@ export type $ReceiptPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     merchant: string | null
     purchasedAt: Date | null
     totalAmount: runtime.Decimal | null
+    currencyCode: string | null
     rawText: string
     status: $Enums.ReceiptStatus
     createdAt: Date
@@ -1432,6 +1476,7 @@ export interface ReceiptFieldRefs {
   readonly merchant: Prisma.FieldRef<"Receipt", 'String'>
   readonly purchasedAt: Prisma.FieldRef<"Receipt", 'DateTime'>
   readonly totalAmount: Prisma.FieldRef<"Receipt", 'Decimal'>
+  readonly currencyCode: Prisma.FieldRef<"Receipt", 'String'>
   readonly rawText: Prisma.FieldRef<"Receipt", 'String'>
   readonly status: Prisma.FieldRef<"Receipt", 'ReceiptStatus'>
   readonly createdAt: Prisma.FieldRef<"Receipt", 'DateTime'>

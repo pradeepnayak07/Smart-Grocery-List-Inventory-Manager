@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import LogoutButton from "../components/logout-button";
 import CreateHouseholdForm from "../components/create-household-form";
+import NotificationsPanel from "../components/notifications-panel";
 
 type User = {
   userId: string;
@@ -283,6 +284,13 @@ export default async function Home() {
           <a href="/grocery-lists" className="nav-link">
             <span className="nav-icon">🛒</span>
             Grocery Lists
+          </a>
+          <a href="/recipes" className="nav-link">
+            <span className="nav-icon">🍲</span>
+            Recipes
+          </a>          <a href="/receipts" className="nav-link">
+            <span className="nav-icon">🧾</span>
+            Receipts
           </a>
           <a href="#expiry" className="nav-link">
             <span className="nav-icon">▧</span>
@@ -569,39 +577,7 @@ export default async function Home() {
               )}
             </article>
 
-            <article className="panel activity-panel" id="notifications">
-              <div className="panel-heading">
-                <div>
-                  <h2>Recent notifications</h2>
-                  <p>
-                    {notificationData.unreadCount} unread notification(s)
-                  </p>
-                </div>
-              </div>
-
-              <div className="activity-list">
-                {recentNotifications.length === 0 ? (
-                  <p style={{ padding: 16 }}>
-                    No notifications yet.
-                  </p>
-                ) : (
-                  recentNotifications.map((notification) => (
-                    <div className="activity-item" key={notification.id}>
-                      <span className="activity-icon">
-                        {notification.type === "EXPIRY" ? "⚠️" : "📦"}
-                      </span>
-                      <div>
-                        <strong>{notification.title}</strong>
-                        <small>{notification.message}</small>
-                      </div>
-                      <time>
-                        {getRelativeDate(notification.createdAt)}
-                      </time>
-                    </div>
-                  ))
-                )}
-              </div>
-            </article>
+            <NotificationsPanel notifications={recentNotifications} unreadCount={notificationData.unreadCount} />
           </section>
 
           <footer className="dashboard-footer">

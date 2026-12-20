@@ -236,6 +236,7 @@ model Receipt {
   merchant    String?
   purchasedAt DateTime?
   totalAmount Decimal?      @db.Decimal(10, 2)
+  currencyCode String?       @db.VarChar(3)
   rawText     String
   status      ReceiptStatus @default(PENDING)
   createdAt   DateTime      @default(now())

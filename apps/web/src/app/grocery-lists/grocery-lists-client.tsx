@@ -101,6 +101,20 @@ export default function GroceryListsClient() {
     [items],
   );
 
+  const duplicateItems = useMemo(() => {
+    const seen = new Set<string>();
+
+    return items.filter((item) => {
+      const key = item.product?.id
+        ? `product:${item.product.id}`
+        : `text:${item.itemName.trim().toLowerCase()}::${(item.unit || "").trim().toLowerCase()}`;
+
+      if (seen.has(key)) return true;
+
+      seen.add(key);
+      return false;
+    });
+  }, [items]);
   const progress = items.length
     ? Math.round((completedCount / items.length) * 100)
     : 0;
@@ -289,6 +303,54 @@ export default function GroceryListsClient() {
     }
   }
 
+  async function removeDuplicateItems() {
+    if (!selectedList || !activeList || saving || showAisles) return;
+
+    if (duplicateItems.length === 0) return;
+
+    const duplicateSummary = duplicateItems
+      .map((item) => `• ${item.itemName} — ${item.quantity} ${item.unit || ""}`)
+      .join("\n");
+
+    const confirmed = window.confirm(
+      `Remove ${duplicateItems.length} duplicate item(s) from "${selectedList.name}"?\n\n` +
+      `The first occurrence of each item will be kept.\n\n` +
+      `${duplicateSummary}\n\n` +
+      `This action cannot be undone. Continue?`
+    );
+
+    if (!confirmed) return;
+
+    setSaving(true);
+    setError("");
+    setMessage("");
+
+    let removedCount = 0;
+
+    try {
+      for (const item of duplicateItems) {
+        await api(
+          `/api/grocery-lists/${selectedList.id}/items/${item.id}`,
+          { method: "DELETE" },
+        );
+
+        removedCount++;
+      }
+
+      await refreshSelected(selectedList.id);
+      setMessage(`${removedCount} duplicate item(s) removed successfully.`);
+    } catch (err) {
+      await refreshSelected(selectedList.id).catch(() => undefined);
+
+      setError(
+        `${removedCount} duplicate item(s) removed before an error: ${
+          err instanceof Error ? err.message : "Unable to remove duplicates."
+        }`,
+      );
+    } finally {
+      setSaving(false);
+    }
+  }
   async function renameList(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!selectedList || !renameValue.trim()) return;
@@ -534,6 +596,19 @@ export default function GroceryListsClient() {
                     <div className={styles.itemToolbar}>
                       <h3>Shopping items</h3>
                       <div className={styles.viewActions}>
+                      {!showAisles && activeList && (
+                        <button
+                          type="button"
+                          className={styles.dangerButton}
+                          onClick={() => void removeDuplicateItems()}
+                          disabled={saving || duplicateItems.length === 0}
+                          title="Keep the first copy and remove later duplicates"
+                        >
+                          {saving
+                            ? "Cleaning..."
+                            : `Remove duplicates (${duplicateItems.length})`}
+                        </button>
+                      )}
                         {showAisles ? (
                           <button className={styles.lightButton} onClick={showNormalItems}>
                             Normal view

@@ -248,6 +248,7 @@ export const ReceiptScalarFieldEnum = {
   merchant: 'merchant',
   purchasedAt: 'purchasedAt',
   totalAmount: 'totalAmount',
+  currencyCode: 'currencyCode',
   rawText: 'rawText',
   status: 'status',
   createdAt: 'createdAt',

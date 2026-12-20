@@ -1,4 +1,4 @@
-
+﻿
 import {
   BadGatewayException,
   BadRequestException,
@@ -106,6 +106,12 @@ export class ReceiptsService {
         ? new Prisma.Decimal(receipt.totalAmount)
         : null;
 
+     const currencyCode =
+      typeof receipt.currencyCode === 'string' &&
+      /^(INR|USD|EUR|GBP)$/i.test(receipt.currencyCode)
+        ? receipt.currencyCode.toUpperCase()
+        : null;
+
     const items = Array.isArray(receipt.items)
       ? receipt.items
           .filter(
@@ -134,6 +140,7 @@ export class ReceiptsService {
             : null,
         purchasedAt,
         totalAmount,
+        currencyCode,
         rawText: result.rawText,
         status: 'PENDING',
         items: {
@@ -394,3 +401,4 @@ export class ReceiptsService {
     };
   }
 }
+

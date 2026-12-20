@@ -292,31 +292,75 @@ export class RecipesService {
       );
     }
 
+    const existingItems = await this.prisma.groceryListItem.findMany({
+      where: { listId: groceryList.id },
+      select: {
+        productId: true,
+        itemName: true,
+        unit: true,
+      },
+    });
+
+    const getIngredientKey = (item: {
+      productId: string | null;
+      itemName: string;
+      unit: string | null;
+    }) =>
+      item.productId
+        ? `product:${item.productId}`
+        : `name:${item.itemName.trim().toLowerCase()}|unit:${(item.unit ?? '').trim().toLowerCase()}`;
+
+    const existingKeys = new Set(existingItems.map(getIngredientKey));
+
+    const newIngredients = ingredients.filter((ingredient) => {
+      const key = getIngredientKey({
+        productId: ingredient.productId,
+        itemName: ingredient.ingredientName,
+        unit: ingredient.unit,
+      });
+
+      if (existingKeys.has(key)) {
+        return false;
+      }
+
+      existingKeys.add(key);
+      return true;
+    });
+
     const servings = requestedServings ?? recipe.servings;
     const multiplier = servings / recipe.servings;
 
-    const createdItems = await this.prisma.$transaction(
-      ingredients.map((ingredient) =>
-        this.prisma.groceryListItem.create({
-          data: {
-            listId: groceryList.id,
-            productId: ingredient.productId,
-            itemName: ingredient.ingredientName,
-            quantity: new Prisma.Decimal(
-              Number(ingredient.quantity) * multiplier,
+    const createdItems =
+      newIngredients.length > 0
+        ? await this.prisma.$transaction(
+            newIngredients.map((ingredient) =>
+              this.prisma.groceryListItem.create({
+                data: {
+                  listId: groceryList.id,
+                  productId: ingredient.productId,
+                  itemName: ingredient.ingredientName,
+                  quantity: new Prisma.Decimal(
+                    Number(ingredient.quantity) * multiplier,
+                  ),
+                  unit: ingredient.unit,
+                  isChecked: false,
+                },
+              }),
             ),
-            unit: ingredient.unit,
-            isChecked: false,
-          },
-        }),
-      ),
-    );
+          )
+        : [];
+
+    const itemsSkipped = ingredients.length - createdItems.length;
 
     return {
-      message: 'Recipe ingredients added to grocery list successfully',
+      message:
+        createdItems.length === 0
+          ? 'All recipe ingredients are already in this grocery list'
+          : 'New recipe ingredients added successfully',
       recipeName: recipe.name,
       servings,
       itemsAdded: createdItems.length,
+      itemsSkipped,
       items: createdItems,
     };
   }

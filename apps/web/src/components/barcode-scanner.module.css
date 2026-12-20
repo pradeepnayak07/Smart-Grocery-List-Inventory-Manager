@@ -1,0 +1,188 @@
+.panel {
+  background: #fff;
+  border: 1px solid #e5ece7;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(25, 55, 38, 0.04);
+  padding: 24px;
+  margin-bottom: 22px;
+  color: #17251d;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.heading h2 {
+  margin: 0 0 5px;
+  font-size: 21px;
+}
+
+.heading p,
+.formCard p {
+  margin: 0 0 8px;
+  color: #718078;
+}
+
+.tag {
+  border-radius: 20px;
+  padding: 7px 11px;
+  background: #edf7f0;
+  color: #28764a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cameraArea {
+  position: relative;
+  max-width: 520px;
+  min-height: 80px;
+  overflow: hidden;
+  border: 1px dashed #cbd9cf;
+  border-radius: 12px;
+  background: #f7faf8;
+}
+
+.reader {
+  width: 100%;
+}
+
+.reader video {
+  width: 100% !important;
+  border-radius: 10px;
+}
+
+.cameraHint {
+  padding: 15px;
+  text-align: center;
+  color: #718078;
+  font-size: 13px;
+}
+
+.actions {
+  margin-top: 14px;
+}
+
+.manualForm {
+  margin-top: 20px;
+  max-width: 650px;
+}
+
+.manualForm label,
+.stockForm label {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+  margin: 12px 0 6px;
+  color: #425248;
+}
+
+.inputRow {
+  display: flex;
+  gap: 10px;
+}
+
+.manualForm input,
+.stockForm input,
+.stockForm select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #dce6df;
+  border-radius: 8px;
+  padding: 11px 12px;
+  background: #fff;
+  color: #17251d;
+  font: inherit;
+}
+
+.primaryButton,
+.secondaryButton {
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 16px;
+  font-weight: 650;
+  cursor: pointer;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.primaryButton {
+  background: #28764a;
+  color: #fff;
+}
+
+.secondaryButton {
+  background: #edf3ef;
+  color: #28764a;
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.formCard {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid #e1eae4;
+  border-radius: 12px;
+  background: #fbfdfb;
+  max-width: 650px;
+}
+
+.formCard h3 {
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+
+.stockForm {
+  display: grid;
+  gap: 5px;
+  max-width: 440px;
+}
+
+.stockForm button {
+  margin-top: 12px;
+}
+
+.info,
+.success,
+.error {
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+
+.info {
+  color: #526c5a;
+}
+
+.success {
+  color: #247444;
+}
+
+.error {
+  color: #b42318;
+}
+
+@media (max-width: 600px) {
+  .panel {
+    padding: 17px;
+  }
+
+  .heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .inputRow {
+    flex-direction: column;
+  }
+
+  .inputRow button {
+    width: 100%;
+  }
+}

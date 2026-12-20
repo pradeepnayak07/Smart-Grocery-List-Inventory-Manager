@@ -3,6 +3,7 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import styles from "./inventory.module.css";
+import BarcodeScanner from "@/components/barcode-scanner";
 
 type Product = {
   id: string;
@@ -485,6 +486,12 @@ export default function InventoryClient() {
 
       {households.length > 0 && (
         <>
+          <BarcodeScanner
+            householdId={householdId}
+            categories={categories}
+            onAdded={() => loadInventory(householdId)}
+          />
+
           <section className={styles.stats}>
             <article className={styles.statCard}>
               <span>Total products</span>
