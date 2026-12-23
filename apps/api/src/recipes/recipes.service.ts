@@ -1,5 +1,6 @@
-
+﻿
 import {
+  ConflictException,
   ForbiddenException,
   Injectable,
   NotFoundException,
@@ -165,18 +166,51 @@ export class RecipesService {
       }
     }
 
+    const ingredientName = dto.ingredientName.trim();
+    const unit = dto.unit.trim();
+
+    const existingIngredients =
+      await this.prisma.recipeIngredient.findMany({
+        where: { recipeId: recipe.id },
+        select: {
+          productId: true,
+          ingredientName: true,
+          unit: true,
+        },
+      });
+
+    const isDuplicate = existingIngredients.some((item) => {
+      if (dto.productId && item.productId === dto.productId) {
+        return true;
+      }
+
+      if (dto.productId || item.productId) {
+        return false;
+      }
+
+      return (
+        item.ingredientName.trim().toLowerCase() === ingredientName.toLowerCase() &&
+        item.unit.trim().toLowerCase() === unit.toLowerCase()
+      );
+    });
+
+    if (isDuplicate) {
+      throw new ConflictException(
+        'This ingredient already exists in the recipe',
+      );
+    }
+
     return this.prisma.recipeIngredient.create({
       data: {
         recipeId: recipe.id,
         productId: dto.productId,
-        ingredientName: dto.ingredientName.trim(),
+        ingredientName,
         quantity: new Prisma.Decimal(dto.quantity),
-        unit: dto.unit.trim(),
+        unit,
       },
       include: { product: true },
     });
   }
-
   async updateIngredient(
     userId: string,
     recipeId: string,
@@ -365,3 +399,4 @@ export class RecipesService {
     };
   }
 }
+

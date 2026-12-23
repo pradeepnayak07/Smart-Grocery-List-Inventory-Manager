@@ -1,3 +1,4 @@
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
   IsIn,
   IsNotEmpty,
@@ -11,9 +12,11 @@ export class UpdateGroceryListDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
+  @ApiPropertyOptional({ example: 'Weekend Shopping', maxLength: 100 })
   name?: string;
 
   @IsOptional()
   @IsIn(['ACTIVE', 'COMPLETED', 'ARCHIVED'])
+  @ApiPropertyOptional({ example: 'ACTIVE', enum: ['ACTIVE', 'COMPLETED', 'ARCHIVED'] })
   status?: 'ACTIVE' | 'COMPLETED' | 'ARCHIVED';
 }

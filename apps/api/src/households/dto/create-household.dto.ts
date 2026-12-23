@@ -1,3 +1,4 @@
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 import {
   IsNotEmpty,
@@ -9,5 +10,6 @@ export class CreateHouseholdDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
+  @ApiProperty({ example: 'My Home', maxLength: 100 })
   name: string;
 }

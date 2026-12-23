@@ -215,30 +215,80 @@ export class GroceryListsService {
       );
     }
 
-    if (dto.productId) {
-      const product = await this.prisma.product.findUnique({
-        where: { id: dto.productId },
-      });
+    const normalizedUnit = dto.unit?.trim().toLowerCase() || null;
 
-      if (!product) {
-        throw new NotFoundException('Product not found');
-      }
-    }
+    return this.prisma.$transaction(
+      async (tx) => {
+        const activeList = await tx.groceryList.findFirst({
+          where: {
+            id: list.id,
+            status: 'ACTIVE',
+          },
+          select: { id: true },
+        });
 
-    return this.prisma.groceryListItem.create({
-      data: {
-        listId: list.id,
-        productId: dto.productId,
-        itemName: dto.itemName.trim(),
-        quantity: new Prisma.Decimal(dto.quantity),
-        unit: dto.unit?.trim(),
-        isChecked: dto.isChecked ?? false,
-        notes: dto.notes?.trim(),
+        if (!activeList) {
+          throw new ForbiddenException(
+            'Items can only be added to active grocery lists',
+          );
+        }
+
+        if (dto.productId) {
+          const lockKey =
+            `grocery-list-item:${list.id}:${dto.productId}:${normalizedUnit ?? ''}`;
+
+          await tx.$queryRaw`
+            SELECT pg_advisory_xact_lock(hashtext(${lockKey})::bigint)
+          `;
+
+          const product = await tx.product.findUnique({
+            where: { id: dto.productId },
+          });
+
+          if (!product) {
+            throw new NotFoundException('Product not found');
+          }
+
+          const existingItem = await tx.groceryListItem.findFirst({
+            where: {
+              listId: list.id,
+              productId: dto.productId,
+              unit: normalizedUnit,
+            },
+            orderBy: { createdAt: 'asc' },
+          });
+
+          if (existingItem) {
+            return tx.groceryListItem.update({
+              where: { id: existingItem.id },
+              data: {
+                quantity: {
+                  increment: new Prisma.Decimal(dto.quantity),
+                },
+              },
+              include: { product: true },
+            });
+          }
+        }
+
+        return tx.groceryListItem.create({
+          data: {
+            listId: list.id,
+            productId: dto.productId,
+            itemName: dto.itemName.trim(),
+            quantity: new Prisma.Decimal(dto.quantity),
+            unit: normalizedUnit,
+            isChecked: dto.isChecked ?? false,
+            notes: dto.notes?.trim(),
+          },
+          include: { product: true },
+        });
       },
-      include: { product: true },
-    });
+      {
+        isolationLevel: Prisma.TransactionIsolationLevel.ReadCommitted,
+      },
+    );
   }
-
   async updateItem(
     userId: string,
     listId: string,

@@ -43,9 +43,16 @@ export class RestockService {
       },
     });
 
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
     return inventoryItems
       .map((item) => {
-        const currentQuantity = item.lots.reduce(
+        const validLots = item.lots.filter(
+          (lot) => !lot.expiresAt || lot.expiresAt >= today,
+        );
+
+        const currentQuantity = validLots.reduce(
           (total, lot) => total + Number(lot.quantity),
           0,
         );
@@ -62,11 +69,8 @@ export class RestockService {
           currentQuantity,
           minimumStock,
           targetStock,
-          suggestedQuantity: Math.max(
-            0,
-            targetStock - currentQuantity,
-          ),
-          unit: item.lots[0]?.unit ?? null,
+          suggestedQuantity: Math.max(0, targetStock - currentQuantity),
+          unit: validLots[0]?.unit ?? null,
           status:
             currentQuantity <= minimumStock
               ? 'LOW_STOCK'
